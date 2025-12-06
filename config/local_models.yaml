@@ -1,0 +1,196 @@
+# ============================================================================
+# MirrorX Local Models Configuration
+# ============================================================================
+# This config defines which LLM providers to use for each role, supporting:
+# - GGUF models (via llama-cpp-python)
+# - Ollama models (via HTTP API)
+# - Cloud providers (OpenAI, Anthropic)
+# ============================================================================
+
+# Default provider to use when role is not explicitly configured
+default_provider: "cloud"  # "cloud" | "gguf" | "ollama" | "hybrid"
+
+# ============================================================================
+# PROVIDER DEFINITIONS
+# ============================================================================
+providers:
+
+  # --- GGUF Provider (llama.cpp via llama-cpp-python) ---
+  gguf:
+    # Path to GGUF quantized model file
+    # For MirrorCore: /models/mirrorx/mirrorcore-q4_0.gguf
+    # For Llama 2: /models/llama-2-7b-chat.Q4_K_M.gguf
+    model_path: "/models/mirrorx/mirrorcore-q4_0.gguf"
+    
+    # Context window size (max tokens)
+    context_window: 4096
+    
+    # Number of CPU threads to use
+    threads: 6
+    
+    # Number of layers to offload to GPU (0 = CPU only)
+    # Set to -1 to offload all layers
+    gpu_layers: 20
+    
+    # Sampling temperature (0.0 = deterministic, 1.0 = max variability)
+    temperature: 0.7
+    
+    # Top-p nucleus sampling (0.0-1.0)
+    top_p: 0.9
+    
+    # Enable verbose logging
+    verbose: false
+
+  # --- Ollama Provider (HTTP API) ---
+  ollama:
+    # Base URL for Ollama service
+    base_url: "http://localhost:11434"
+    
+    # Model name (must be already pulled with `ollama pull MODEL_NAME`)
+    # Examples: llama3:8b, llama2:7b, mistral:7b, neural-chat:7b
+    model: "llama3:8b"
+    
+    # Sampling temperature
+    temperature: 0.7
+    
+    # Context window
+    num_ctx: 4096
+    
+    # Request timeout in seconds
+    timeout: 30
+
+  # --- Cloud Provider (OpenAI) ---
+  cloud:
+    # OpenAI model to use for cloud roles
+    openai_model: "gpt-4-turbo-preview"
+    
+    # OpenAI API key (loaded from env if not specified)
+    # api_key: "sk-..."
+    
+    # Anthropic model for mirrorback voice (Claude)
+    anthropic_model: "claude-3-5-sonnet-20241022"
+    
+    # Anthropic API key (loaded from env if not specified)
+    # anthropic_api_key: "sk-ant-..."
+
+# ============================================================================
+# ROLE-BASED PROVIDER ROUTING
+# ============================================================================
+# Each role can be assigned to a specific provider.
+# Roles not listed here fall back to `default_provider`.
+# Supported roles:
+#   - semantic_analysis (GPT/OpenAI equivalent)
+#   - mirrorback_synthesis (GPT equivalent)
+#   - logic_map (Gemini equivalent)
+#   - mirrorback_voice (Claude equivalent)
+#   - identity_delta (identity merging)
+#   - tone_analysis (tone/emotion detection)
+
+modes:
+  # Semantic analysis: parse user input, extract beliefs, questions
+  # Good candidate for local models (deterministic, fast)
+  semantic_analysis: "gguf"
+  
+  # Synthesis: compress orchestrator bundle into mirrorback plan
+  # Good candidate for local (structured output, repetitive)
+  mirrorback_synthesis: "gguf"
+  
+  # Logic mapping: extract claims, contradictions, paradoxes
+  # Could be local (Ollama) or cloud (Gemini)
+  logic_map: "ollama"
+  
+  # Mirrorback voice: final reflection generation
+  # Keep cloud (Claude) for now; can move to local MirrorCore later
+  mirrorback_voice: "cloud"
+  
+  # Identity delta: merge identity markers from previous sessions
+  # Keep cloud for now
+  identity_delta: "cloud"
+  
+  # Tone/emotion: detect user emotional state
+  # Could be local (Ollama) or specialized (Hume)
+  tone_analysis: "cloud"
+
+# ============================================================================
+# FALLBACK BEHAVIOR
+# ============================================================================
+# If the primary provider for a role fails, this determines fallback order.
+# Example: if mirrorback_synthesis uses GGUF and it fails, try Ollama, then cloud
+fallback_order:
+  - "gguf"
+  - "ollama"
+  - "cloud"
+
+# ============================================================================
+# OFFLINE MODE
+# ============================================================================
+# When offline_only=true in a request, these rules apply:
+# 1. Never call cloud providers
+# 2. Use local providers (GGUF/Ollama) for all roles
+# 3. If no local provider available for a role, return error or lite response
+
+offline:
+  # Enable "Mirrorback Lite" fallback when cloud unavailable
+  # (simpler reflection using local model)
+  enable_lite_fallback: true
+  
+  # Timeout for local model requests (seconds)
+  local_timeout: 20
+
+# ============================================================================
+# PRIVACY & PERFORMANCE
+# ============================================================================
+privacy:
+  # When true, all semantic analysis is local-only (never sent to cloud)
+  force_local_semantic: false
+  
+  # When true, never send user input to cloud services
+  force_local_processing: false
+  
+  # When true, disable Perplexity/external retrieval
+  no_external_retrieval: false
+
+performance:
+  # Cache semantic analysis results for identical inputs (seconds)
+  semantic_cache_ttl: 300
+  
+  # Batch requests to local models for better throughput
+  batch_local_requests: true
+  
+  # Max tokens to allow in local model responses
+  local_max_tokens: 512
+
+# ============================================================================
+# MONITORING & DEBUGGING
+# ============================================================================
+monitoring:
+  # Log all LLM calls (verbose)
+  log_llm_calls: false
+  
+  # Track provider usage for metrics
+  track_provider_stats: true
+  
+  # Log fallback events
+  log_fallbacks: true
+
+# ============================================================================
+# FUTURE: MIRRORCORE FINE-TUNED MODEL
+# ============================================================================
+# When you train a MirrorCore model, update config like:
+#
+# 1. If GGUF quantized model:
+#    providers:
+#      gguf:
+#        model_path: "/models/mirrorx/mirrorcore-ft-q4_0.gguf"
+#
+# 2. If Ollama model:
+#    providers:
+#      ollama:
+#        model: "mirrorcore:latest"
+#
+# 3. Enable for all local roles:
+#    modes:
+#      semantic_analysis: "gguf"
+#      mirrorback_synthesis: "gguf"
+#      logic_map: "gguf"
+#      mirrorback_voice: "gguf"  # when ready

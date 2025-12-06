@@ -1,0 +1,65 @@
+# MirrorX Docker ignore — exclude dev/local artifacts from Cloud Run image
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+
+# Local models (too large for Cloud Run)
+local/
+*.gguf
+*.bin
+
+# Frontend (deployed separately)
+mirrorx-frontend/
+
+# Git
+.git/
+.gitignore
+.github/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+tests/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Documentation (not needed in runtime)
+*.md
+figma-design/
+
+# Config (will be set via env vars in Cloud Run)
+.env
+.env.local
+*.json.example
+
+# Logs
+*.log
+
+# Temp files
+*.tmp
+.cache/
+.DS_Store
+Thumbs.db
+
+# Compose files
+compose.yaml
+compose.debug.yaml
+docker-compose*

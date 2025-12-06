@@ -1,0 +1,571 @@
+/**
+ * MirrorX Components Styles
+ * 
+ * Place in src/components/MirrorXComponents.module.css
+ */
+
+.reflect_screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.thread_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.thread_header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #2c3e50;
+}
+
+.offline_badge {
+  display: inline-block;
+  background: #f39c12;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.thread_content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.empty_state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  color: #7f8c8d;
+}
+
+.empty_state p {
+  margin: 0.5rem 0;
+  font-size: 1.125rem;
+}
+
+.empty_state .hint {
+  font-size: 0.95rem;
+  color: #95a5a6;
+}
+
+.reflection_pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.user_input {
+  margin-left: 0;
+  margin-right: auto;
+  max-width: 70%;
+}
+
+.user_input .label,
+.mirrorback .label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #7f8c8d;
+  margin-bottom: 0.25rem;
+}
+
+.user_input .text {
+  background: white;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border-left: 3px solid #3498db;
+}
+
+.mirrorback {
+  margin-right: 0;
+  margin-left: auto;
+  max-width: 70%;
+}
+
+.mirrorback .text {
+  background: #ecf0f1;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border-left: 3px solid #2ecc71;
+  font-style: italic;
+  color: #2c3e50;
+  line-height: 1.5;
+}
+
+.composer {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.composer textarea {
+  padding: 0.75rem;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.composer textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.composer textarea:disabled {
+  background: #ecf0f1;
+  color: #95a5a6;
+}
+
+.composer_controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.offline_toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.offline_toggle input {
+  cursor: pointer;
+}
+
+.composer button {
+  padding: 0.75rem 1.5rem;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.composer button:hover:not(:disabled) {
+  background: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.composer button:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.error_message {
+  background: #e74c3c;
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin: 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+/* ============================================================================
+   THREAD LIST VIEW
+   ============================================================================ */
+
+.thread_list {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.thread_list .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.thread_list h3 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.refresh_btn {
+  background: #ecf0f1;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.refresh_btn:hover {
+  background: #bdc3c7;
+}
+
+.thread_items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.thread_item {
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.thread_item:hover {
+  background: #ecf0f1;
+  border-left-color: #3498db;
+  transform: translateX(4px);
+}
+
+.thread_title {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.thread_meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+
+/* ============================================================================
+   PROFILE CARD
+   ============================================================================ */
+
+.profile_card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+}
+
+.profile_header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.profile_header h2 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+}
+
+.tone_label {
+  display: inline-block;
+  background: #e8f4f8;
+  color: #3498db;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.tensions_section,
+.loops_section,
+.emotional_section {
+  margin-bottom: 1.5rem;
+}
+
+.tensions_section h4,
+.loops_section h4,
+.emotional_section h4 {
+  margin: 0 0 0.75rem 0;
+  color: #2c3e50;
+  font-size: 1rem;
+}
+
+.tension_list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tension_item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tension_label {
+  font-size: 0.9rem;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.tension_meter {
+  height: 6px;
+  background: #ecf0f1;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tension_bar {
+  height: 100%;
+  background: linear-gradient(90deg, #f39c12, #e74c3c);
+  transition: width 0.3s ease;
+}
+
+.tension_bar[data_strength="0.1"] { width: 10%; }
+.tension_bar[data_strength="0.2"] { width: 20%; }
+.tension_bar[data_strength="0.3"] { width: 30%; }
+.tension_bar[data_strength="0.4"] { width: 40%; }
+.tension_bar[data_strength="0.5"] { width: 50%; }
+.tension_bar[data_strength="0.6"] { width: 60%; }
+.tension_bar[data_strength="0.7"] { width: 70%; }
+.tension_bar[data_strength="0.8"] { width: 80%; }
+.tension_bar[data_strength="0.9"] { width: 90%; }
+.tension_bar[data_strength="1"] { width: 100%; }
+
+.loop_list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.loop_item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  color: #e74c3c;
+}
+
+.loop_icon {
+  font-size: 1.25rem;
+}
+
+.emotional_summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem;
+  background: #f8f9fa;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.stat span:first-child {
+  color: #7f8c8d;
+}
+
+.stat .value {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.profile_meta {
+  text-align: right;
+  color: #95a5a6;
+  font-size: 0.85rem;
+}
+
+/* ============================================================================
+   HEALTH INDICATOR
+   ============================================================================ */
+
+.health_indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.health_indicator.status_ok {
+  border-left: 3px solid #2ecc71;
+}
+
+.health_indicator.status_degraded {
+  border-left: 3px solid #f39c12;
+}
+
+.health_indicator.status_down {
+  border-left: 3px solid #e74c3c;
+}
+
+.status_icon {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.status_ok .status_icon { color: #2ecc71; }
+.status_degraded .status_icon { color: #f39c12; }
+.status_down .status_icon { color: #e74c3c; }
+
+.status_info {
+  flex: 1;
+}
+
+.status_text {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.25rem;
+}
+
+.local_available {
+  font-size: 0.85rem;
+  color: #2ecc71;
+  font-weight: 500;
+}
+
+.provider_list {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.provider_badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.provider_badge.available {
+  background: #d4edda;
+  color: #155724;
+}
+
+.provider_badge.unavailable {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* ============================================================================
+   MIRRORX APP
+   ============================================================================ */
+
+.mirrorx_app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #ecf0f1;
+}
+
+.app_header {
+  background: white;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #bdc3c7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app_header h1 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.75rem;
+}
+
+.app_content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.app_nav {
+  width: 200px;
+  background: white;
+  border-right: 1px solid #bdc3c7;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav_btn {
+  padding: 0.75rem 1rem;
+  background: #ecf0f1;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  font-weight: 500;
+}
+
+.nav_btn:hover {
+  background: #d5dbdb;
+}
+
+.nav_btn.active {
+  background: #3498db;
+  color: white;
+}
+
+.app_main {
+  flex: 1;
+  overflow: auto;
+  padding: 1.5rem;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  font-size: 1.125rem;
+  color: #7f8c8d;
+}
+
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  font-size: 1rem;
+  color: #e74c3c;
+  text-align: center;
+  padding: 2rem;
+}

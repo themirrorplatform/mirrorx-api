@@ -1,0 +1,107 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* MirrorX app styles */
+.mx-app {
+  min-height: 100vh;
+  background: #050509;
+  color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.mx-panel {
+  max-width: 720px;
+  width: 100%;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 55%), #090911;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.9);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.mx-title { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.mx-sub { font-size: 0.9rem; opacity: 0.8; margin-bottom: 1.5rem; }
+.mx-note { font-size: 0.85rem; opacity: 0.8; }
+.mx-user { font-size: 0.75rem; opacity: 0.6; margin-bottom: 1rem; }
+
+.mx-textarea {
+  width: 100%;
+  min-height: 120px;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(5,5,10,0.9);
+  color: #f5f5f5;
+  padding: 0.75rem 1rem;
+  resize: vertical;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.mx-button {
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: linear-gradient(120deg,#facc6b,#f97316);
+  color: #050509;
+  box-shadow: 0 0 30px rgba(250,204,107,0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.mx-button[disabled] {
+  cursor: not-allowed;
+  background: rgba(255,255,255,0.12);
+  box-shadow: none;
+}
+
+.mx-error { margin-top: 1rem; font-size: 0.85rem; color: #ff8c8c; }
+
+.mx-mirrorback { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; background: rgba(5,5,10,0.9); border: 1px solid rgba(250,204,107,0.3); }
+.mx-mirrorback-header { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.7; margin-bottom: 0.5rem; }
+.mx-tone { opacity: 0.7; }
+.mx-mirrorback-body { white-space: pre-wrap; margin: 0; font-family: inherit; font-size: 0.95rem; line-height: 1.5; }
